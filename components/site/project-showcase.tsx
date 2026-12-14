@@ -1,79 +1,123 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Github } from "lucide-react";
-import type { FeaturedProject } from "@/lib/portfolio-data";
+import { ArrowUpRight, BriefcaseBusiness, FileText, Github } from "lucide-react";
+import type { FeaturedProject, ProjectLink, ProjectLinkKind } from "@/lib/portfolio-data";
+import { Reveal } from "./reveal";
 
-const container = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.06 } }
+const LINK_META: Record<ProjectLinkKind, { label: string; icon: typeof Github }> = {
+  live: { label: "Live app", icon: ArrowUpRight },
+  code: { label: "Source", icon: Github },
+  article: { label: "Write-up", icon: FileText },
+  upwork: { label: "Upwork job", icon: BriefcaseBusiness }
 };
 
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-};
+function ProjectLinks({ links }: Readonly<{ links: ProjectLink[] }>) {
+  if (links.length === 0) {
+    return <p className="font-mono text-xs text-[#4a5163]">Client work · private</p>;
+  }
+
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-2">
+      {links.map(({ kind, href }) => {
+        const { label, icon: Icon } = LINK_META[kind];
+        const external = !href.startsWith("/");
+        return (
+          <li key={kind + href}>
+            <Link
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              className={`inline-flex items-center gap-1.5 text-sm transition-colors duration-150 ${
+                kind === "live" ? "text-accent hover:text-ink" : "text-soft hover:text-ink"
+              }`}
+            >
+              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+              {label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Stack({ items }: Readonly<{ items: string[] }>) {
+  return <p className="font-mono text-xs leading-5 text-muted">{items.join(" · ")}</p>;
+}
+
+function FeaturedCard({ project }: Readonly<{ project: FeaturedProject }>) {
+  return (
+    <article className="grid gap-8 rounded-2xl border border-line bg-surface p-6 md:grid-cols-[1.1fr_0.9fr] md:p-8">
+      <div className="flex flex-col">
+        <p className="font-mono text-xs text-muted">{project.company}</p>
+        <h3 className="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink">{project.title}</h3>
+        <p className="mt-2 text-[15px] leading-6 text-soft">{project.tagline}</p>
+        <p className="mt-4 text-sm leading-6 text-muted">{project.summary}</p>
+        <div className="mt-auto space-y-4 pt-6">
+          <Stack items={project.stack} />
+          <ProjectLinks links={project.links} />
+        </div>
+      </div>
+      <ul className="space-y-3 self-center border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        {project.highlights.map((h) => (
+          <li key={h} className="flex gap-3 text-sm leading-6 text-soft">
+            <span aria-hidden="true" className="pad pad-muted mt-2 shrink-0" />
+            {h}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
 
 function ProjectCard({ project }: Readonly<{ project: FeaturedProject }>) {
   return (
-    <motion.article
-      variants={item}
-      whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-      className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-accent/50 hover:shadow-[0_8px_30px_rgba(59,130,246,0.08)]"
-    >
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium text-accent">{project.company}</p>
-        <div className="flex gap-2">
-          {project.liveUrl && (
-            <Link
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-0.5 text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
-            >
-              <ArrowUpRight size={11} /> Live
-            </Link>
-          )}
-          {project.repoUrl && (
-            <Link
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-0.5 text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-white"
-            >
-              <Github size={11} /> Code
-            </Link>
-          )}
-        </div>
+    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-150 hover:border-[#2f3442]">
+      <p className="font-mono text-xs text-muted">{project.company}</p>
+      <h3 className="mt-3 text-lg font-medium text-ink">{project.title}</h3>
+      <p className="mt-2 text-sm leading-6 text-soft">{project.tagline}</p>
+      <div className="mt-auto space-y-4 pt-6">
+        <Stack items={project.stack} />
+        <ProjectLinks links={project.links} />
       </div>
-
-      <h3 className="mt-2 text-lg font-semibold text-white">{project.title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.tagline}</p>
-
-      <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-        {project.stack.map((t) => (
-          <span key={t} className="rounded-md bg-line/80 px-2 py-0.5 text-[11px] text-neutral-400">
-            {t}
-          </span>
-        ))}
-      </div>
-    </motion.article>
+    </article>
   );
 }
 
 export function ProjectShowcase({ projects }: Readonly<{ projects: FeaturedProject[] }>) {
+  const products = projects.filter((p) => p.kind === "product");
+  const client = projects.filter((p) => p.kind === "client");
+  const [lead, ...otherProducts] = products;
+
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.05 }}
-      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-    >
-      {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
-      ))}
-    </motion.div>
+    <div className="space-y-16">
+      <div>
+        <h3 className="mb-6 text-sm font-medium text-soft">Own products</h3>
+        <div className="space-y-4">
+          {lead && (
+            <Reveal>
+              <FeaturedCard project={lead} />
+            </Reveal>
+          )}
+          <div className="grid gap-4 md:grid-cols-3">
+            {otherProducts.map((project, i) => (
+              <Reveal key={project.id} delay={i * 0.05}>
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 className="mb-6 text-sm font-medium text-soft">Client and employer work</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {client.map((project) => (
+            <Reveal key={project.id}>
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

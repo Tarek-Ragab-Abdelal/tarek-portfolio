@@ -1,0 +1,156 @@
+% Tarek Ragab: CV
+% Build: tectonic resume/resume.tex --outdir resume && cp resume/resume.pdf public/resume.pdf
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.4cm,bottom=1.4cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{needspace}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{ink}{HTML}{1B1F2A}
+\definecolor{soft}{HTML}{4B5565}
+\definecolor{rule}{HTML}{C9CED8}
+
+\hypersetup{pdftitle={Tarek Ragab - CV},pdfauthor={Tarek Ragab}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\color{ink}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}{\color{rule}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.1em,label={\color{soft}\textendash},itemsep=1pt,parsep=0pt,topsep=2pt}
+
+% \role{Title}{Company}{Type}{Dates}; needspace keeps a role title with its first bullets
+\newcommand{\sep}{\,\textperiodcentered\,}
+\newcommand{\role}[4]{%
+  \needspace{7\baselineskip}%
+  \vspace{5pt}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1}, #2 {\color{soft}\small(#3)} & {\color{soft}\small #4}
+  \end{tabularx}\\[-12pt]%
+}
+\newcommand{\stack}[1]{\vspace{1pt}{\color{soft}\small\textit{Stack:} #1}\par}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{24}{28}\selectfont\bfseries Tarek Ragab}\\[3pt]
+  {\color{soft}Senior Full-Stack Software Engineer \sep{} Cairo, Egypt \sep{} Open to remote work}\\[5pt]
+  \small
+  \href{mailto:tarek.madany113@gmail.com}{\faEnvelope\ tarek.madany113@gmail.com} \quad
+  \faPhone\ +20 109 047 7381 \quad
+  \href{https://www.tarekragab.com}{\faGlobe\ tarekragab.com}\\[2pt]
+  \href{https://www.linkedin.com/in/tarek-ragab/}{\faLinkedin\ in/tarek-ragab} \quad
+  \href{https://github.com/Tarek-Ragab-Abdelal}{\faGithub\ Tarek-Ragab-Abdelal} \quad
+  \href{https://www.upwork.com/freelancers/~01f068ac7a77a08223}{\faBriefcase\ Upwork (Top Rated)}
+\end{center}
+
+\section{Summary}
+Senior full-stack engineer with four years of experience and 40+ shipped applications and pipelines. I build multi-tenant SaaS platforms on Google Cloud (NestJS, Next.js, PostgreSQL), production AI agents and workflow automation, database migrations and reporting, and IoT systems from firmware to dashboard. Top Rated on Upwork with 100\% Job Success.
+
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Languages} & TypeScript, JavaScript, Python, SQL, C\#, C++, Dart \\
+  \textbf{Backend \& web} & Node.js, NestJS, Next.js, React, Prisma, Fastify, .NET, REST, WebSockets \\
+  \textbf{Cloud \& delivery} & GCP, Terraform, Docker, GitHub Actions, Vercel, Azure Functions, Service Bus, IoT Hub \\
+  \textbf{Data} & PostgreSQL, Elasticsearch, Redis / BullMQ, SQL Server, Neon, ELK, data migration, ETL \\
+  \textbf{Automation \& AI} & AI agents, LLM evals, Vercel AI SDK, LiteLLM, Inngest, n8n, Make.com, Zapier \\
+  \textbf{Embedded \& IoT} & ESP32, ESP8266, STM32, BLE, ESP-NOW, MQTT, GSM/GPRS, OTA, device provisioning \\
+\end{tabularx}
+
+\section{Experience}
+
+\role{Software Engineer}{White Space Solutions}{Part-time, remote}{Apr 2026 -- Present}
+\begin{itemize}
+  \item Built the control plane for client AI agents: versioned agent configs, one-click provisioning on Vercel and Neon, deploys gated on passing evals, run traces, alerts and per-client spend tracking.
+  \item Designed a reusable lead-agent template deployed per client; client specifics live in typed config packs, so a core fix reaches every client through one merge.
+  \item Run production AI lead agents for real-estate investors: Salesforce and Podio upkeep, speed-to-lead, call and text matching, and outbound messages approved by a person in Slack.
+  \item Built an AI call-scoring and underwriting dashboard for a brokerage, with a durable Inngest pipeline that transcribes, classifies and scores sales calls against a rubric.
+  \item Shipped tiered billing, a customer MCP API and Postgres row-level security on the company's call-scoring product.
+\end{itemize}
+\stack{TypeScript, Next.js, Vercel, Neon Postgres, Drizzle, Vercel AI SDK, Inngest, Salesforce, Slack}
+
+\role{Senior Software Engineer}{Limaz}{Full-time, remote}{Dec 2025 -- Present}
+\begin{itemize}
+  \item Top contributor to a multi-tenant fraud detection and AML platform across the core API, AML service and analyst dashboard: 600+ merged PRs and about 190 teammate code reviews in the first year.
+  \item Built the decision engine that resolves rules, allow and block lists, manual overrides, risk scores and AML vetoes into one explainable ALLOW / REVIEW / BLOCK verdict that fails closed.
+  \item Built sanctions screening: OFAC, UN, EU and OpenSanctions ingestion, Elasticsearch name matching across Arabic, Latin, Cyrillic and CJK scripts, re-screening, transaction monitoring, and per-tenant shadow mode.
+  \item Own delivery on Google Cloud with Terraform and GitHub Actions: versioned CI/CD for four services that cut deployment time by 90\%, monitoring, and supply-chain and migration gates in CI.
+  \item Hardened the platform: rate limiting, quota enforcement, webhook SSRF protection, auth hardening and a central audit log.
+  \item Built an in-house AI engineering agent (Python, LiteLLM) that reviews PRs, turns meeting notes into issues and opens docs-drift PRs. Mentor junior engineers and set coding standards.
+\end{itemize}
+\stack{TypeScript, NestJS, Next.js, PostgreSQL, Prisma, Redis/BullMQ, Elasticsearch, GCP, Terraform, Docker}
+
+\role{Full-Stack Software Engineer}{RES-VA}{Full-time}{Jun 2024 -- Dec 2025}
+\begin{itemize}
+  \item Built full-stack solutions with React, C\#, .NET and SQL Server for KPI tracking and data management, including a real-time lead reporting app with Redis.
+  \item Automated CRM and dialer data collection with Azure Function Apps and Service Bus, replacing manual exports.
+  \item Implemented deployment pipelines and collaborated on the ERD for a multi-tenant file management system.
+\end{itemize}
+
+\role{IoT Firmware Engineer}{SudoTechs}{Full-time}{Jun 2022 -- Oct 2024}
+\begin{itemize}
+  \item Wrote ESP32 firmware for a 2G cellular gateway relaying BLE and ESP-NOW sensor nodes to the cloud over GSM/GPRS, with device login, token storage and channel sync.
+  \item Built reusable firmware modules (HTTP config server, SPIFFS settings, GPRS over AT commands, MQTT over TinyGSM, I2C sensors, SD logging) and a multi-packet BLE protocol for unreliable links.
+  \item Wrote firmware for an agri-tech handheld scanner and a TLS-secured MQTT gateway.
+\end{itemize}
+
+\role{IoT Instructor}{CIC Cairo}{Part-time}{Oct 2022 -- Oct 2023}
+\begin{itemize}
+  \item Built and taught a hands-on IoT curriculum for 200+ students across 80+ hours of workshops and labs.
+\end{itemize}
+
+\role{Digital Fabrication Trainee}{Sector B5}{Internship}{Jun 2021 -- Sep 2021}
+\begin{itemize}
+  \item 3D printing (FDM, SLA) and CNC machining; built an autonomous maze-solving robot that won first place in the programme competition.
+\end{itemize}
+
+\section{Freelance}
+
+\role{AI Automation Engineer}{We Buy Any Vegas House}{Upwork contract}{Oct 2025 -- May 2026}
+\begin{itemize}
+  \item Built custom n8n nodes to bridge data gaps between REST APIs and enterprise platforms.
+  \item Migrated legacy workflows from Zapier and Make.com to n8n, improving reliability and reducing technical debt.
+  \item Integrated WordPress / Gravity Forms and Podio (GlobiFlow) to automate core business processes, with rate-limit handling, retries and validation on every API flow.
+  \item Two consecutive contracts, both rated 5.0: ``Hard to find talent as good as Tarek and as competent.''
+\end{itemize}
+
+\role{Database Engineer}{Sanad Finance}{Upwork contract}{Jun 2025 -- Dec 2025}
+\begin{itemize}
+  \item Built reporting on top of the lending system's SQL Server database, then led its migration to PostgreSQL.
+  \item Wrote rerunnable Python migration scripts with a restructured schema and constraints, and owned the data mapping.
+  \item Designed materialized views and complex CTEs for reporting dashboards, and set up an ELK stack for analytics from PostgreSQL.
+\end{itemize}
+
+\role{Desktop App Developer}{Boreal Laser}{Upwork contract}{Feb 2024 -- Apr 2024}
+\begin{itemize}
+  \item Built a cross-platform Flutter desktop licensing app with API validation and hardware-based encryption, reducing manual licence issuance time by 50\%.
+\end{itemize}
+
+\role{Embedded IoT Engineer}{Boreal Laser}{Upwork contract}{Jun 2023 -- Dec 2023}
+\begin{itemize}
+  \item Developed ESP32 firmware for multi-sensor industrial gas devices and a live dashboard served from the device, reducing diagnostic time by 30\%.
+\end{itemize}
+
+\role{Embedded IoT Engineer}{Signal Dynamic}{Upwork contract}{Apr 2023 -- Jun 2023}
+\begin{itemize}
+  \item Developed firmware for a universal IoT module with secure two-way communication through Azure IoT Hub, OTA updates, device certificate management and cloud event routing.
+\end{itemize}
+
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{B.Sc. Telecommunications and Electronics Engineering}, Helwan University, Cairo & {\color{soft}\small 2018 -- 2024}
+\end{tabularx}
+
+\section{Languages}
+Arabic (native) \sep{} English (C1, full professional)
+
+\end{document}

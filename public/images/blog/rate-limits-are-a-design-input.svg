@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Request flow through a queue and token bucket to a SaaS API, with 429 and Retry-After handled by backoff and re-enqueue">
+<title>Request flow through a queue and token bucket to a SaaS API, with 429 and Retry-After handled by backoff and re-enqueue</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#099268"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#f4fce3"/>
+<text x="640" y="88" text-anchor="middle" font-size="38" font-weight="700" fill="#0b4f3a">Rate limits as a design input</text>
+<rect x="90.0" y="150" width="250" height="112" rx="3" fill="#ffffff" stroke="#099268" stroke-width="1.5"/>
+<text x="215.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">Workflow jobs</text>
+<text x="215.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">budget per run</text>
+<rect x="380.0" y="150" width="250" height="112" rx="3" fill="#d3f9d8" stroke="#099268" stroke-width="1.5"/>
+<text x="505.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">Queue</text>
+<text x="505.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">durable, paced</text>
+<rect x="670.0" y="150" width="250" height="112" rx="3" fill="#d3f9d8" stroke="#099268" stroke-width="1.5"/>
+<text x="795.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">Token bucket</text>
+<text x="795.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">your side</text>
+<rect x="960.0" y="150" width="250" height="112" rx="3" fill="#ffffff" stroke="#099268" stroke-width="1.5"/>
+<text x="1085.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">SaaS API</text>
+<text x="1085.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">shared quota</text>
+<rect x="960.0" y="360" width="250" height="112" rx="3" fill="#fff3bf" stroke="#099268" stroke-width="1.5"/>
+<text x="1085.0" y="409.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">429</text>
+<text x="1085.0" y="442.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">read Retry-After</text>
+<rect x="670.0" y="360" width="250" height="112" rx="3" fill="#d3f9d8" stroke="#099268" stroke-width="1.5"/>
+<text x="795.0" y="409.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">Backoff</text>
+<text x="795.0" y="442.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">jittered, capped</text>
+<rect x="90.0" y="360" width="250" height="112" rx="3" fill="#ffffff" stroke="#099268" stroke-width="1.5"/>
+<text x="215.0" y="409.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b4f3a">Cache lookups</text>
+<text x="215.0" y="442.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">skip repeat reads</text>
+<polyline points="340.0,206.0 380.0,206.0" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="630.0,206.0 670.0,206.0" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="920.0,206.0 960.0,206.0" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="1085,262 1085,360" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="960.0,416.0 920.0,416.0" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="670.0,416.0 505,416.0 505,262" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="519" y="318" text-anchor="start" font-size="22" fill="#087f5b">re-enqueue, same key</text>
+<polyline points="215,262 215,360" fill="none" stroke="#099268" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="229" y="318" text-anchor="start" font-size="22" fill="#087f5b">check first</text>
+<rect x="80.0" y="570" width="1120" height="96" rx="3" fill="#ffffff" stroke="#099268" stroke-width="1.5"/>
+<text x="640.0" y="610.3" text-anchor="middle" font-size="26" font-weight="700" fill="#0b4f3a">Alert on quota burn rate, not on single failures</text>
+<text x="640.0" y="643.0" text-anchor="middle" font-size="22" font-weight="400" fill="#087f5b">remaining quota vs. time left in the window</text>
+</svg>

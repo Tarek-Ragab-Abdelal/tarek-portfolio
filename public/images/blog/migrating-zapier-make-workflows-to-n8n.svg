@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Migration flow from Zapier and Make.com to n8n: inventory, rebuild, parallel run, compare, cut over">
+<title>Migration flow from Zapier and Make.com to n8n: inventory, rebuild, parallel run, compare, cut over</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1971c2"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#e7f5ff"/>
+<text x="640" y="88" text-anchor="middle" font-size="38" font-weight="700" fill="#0b3d6e">Moving Zapier and Make.com workflows to n8n</text>
+<rect x="110.0" y="150" width="320" height="112" rx="3" fill="#ffffff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="270.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Zapier + Make.com</text>
+<text x="270.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">existing scenarios</text>
+<rect x="480.0" y="150" width="320" height="112" rx="3" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="640.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Inventory</text>
+<text x="640.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">trigger, owner, outcome</text>
+<rect x="850.0" y="150" width="320" height="112" rx="3" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="1010.0" y="199.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Rebuild in n8n</text>
+<text x="1010.0" y="232.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">sub-workflows</text>
+<rect x="850.0" y="340" width="320" height="112" rx="3" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="1010.0" y="389.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Parallel run</text>
+<text x="1010.0" y="422.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">same input, both sides</text>
+<rect x="480.0" y="340" width="320" height="112" rx="3" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="640.0" y="389.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Compare outputs</text>
+<text x="640.0" y="422.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">diff every run</text>
+<rect x="110.0" y="340" width="320" height="112" rx="3" fill="#ffffff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="270.0" y="389.0" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3d6e">Cut over triggers</text>
+<text x="270.0" y="422.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">retire old scenario</text>
+<polyline points="430.0,206.0 480.0,206.0" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="800.0,206.0 850.0,206.0" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="1070,262 1070,340" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="850.0,396.0 800.0,396.0" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="480.0,396.0 430.0,396.0" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="640,340 640,295 950,295 950,262" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="654" y="285" text-anchor="start" font-size="22" fill="#1864ab">mismatch: fix and rerun</text>
+<rect x="140.0" y="560" width="1000" height="96" rx="3" fill="#ffffff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="640.0" y="600.3" text-anchor="middle" font-size="26" font-weight="700" fill="#0b3d6e">Guardrails during the move</text>
+<text x="640.0" y="633.0" text-anchor="middle" font-size="22" font-weight="400" fill="#1864ab">deduplicate webhooks · error workflow · alert a named owner</text>
+</svg>

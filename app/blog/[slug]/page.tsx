@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
@@ -79,68 +79,88 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     keywords: post.tags.join(", ")
   };
 
+  const sourceLabel = post.sourceUrl?.includes("linkedin.com") ? "Originally posted on LinkedIn" : "Original source";
+
   return (
     <>
       <Navbar />
-      <main className="container py-16 md:py-20">
-        <article className="mx-auto max-w-3xl rounded-xl border border-line bg-surface p-6 md:p-10">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-white">
-            <ArrowLeft size={12} /> Back to Blog
+      <main className="container py-12 md:py-20">
+        <article className="mx-auto max-w-[720px]">
+          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink">
+            <ArrowLeft size={16} strokeWidth={1.5} /> All articles
           </Link>
 
-          <header className="mt-6 space-y-3 border-b border-line pb-6">
-            <h1 className="text-2xl font-bold text-white md:text-3xl">{post.title}</h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <span>{new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
-              <span>{post.readingTimeMinutes} min read</span>
-              {post.tags.map((tag) => (
-                <span key={tag} className="rounded-md bg-line px-2 py-0.5 text-[11px]">{tag}</span>
-              ))}
+          <header className="mt-8 border-b border-line pb-8">
+            <p className="font-mono text-xs tabular-nums text-muted">
+              {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} ·{" "}
+              {post.readingTimeMinutes} min read
+            </p>
+            <h1 className="mt-4 text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-ink md:text-[40px]">{post.title}</h1>
+            <p className="mt-4 text-lg leading-8 text-soft">{post.excerpt}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="font-mono text-xs text-[#5b6273]">{post.tags.join(" · ")}</p>
+              {post.sourceUrl && (
+                <Link
+                  href={post.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-soft transition-colors hover:text-ink"
+                >
+                  {sourceLabel} <ExternalLink size={14} strokeWidth={1.5} />
+                </Link>
+              )}
             </div>
-            {post.sourceUrl && (
-              <Link href={post.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-white">
-                Original LinkedIn Post <ExternalLink size={11} />
-              </Link>
-            )}
           </header>
 
           {post.coverImage && (
-            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-lg">
-              <Image src={post.coverImage} alt={post.title} fill sizes="(max-width: 768px) 100vw, 800px" className="object-cover" />
+            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-deep">
+              <Image src={post.coverImage} alt={`Diagram for ${post.title}`} fill priority sizes="(max-width: 768px) 100vw, 720px" className="object-cover" />
             </div>
           )}
 
-          <section className="prose prose-invert mt-8 max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <section
+            className="prose prose-invert mt-10 max-w-none prose-p:leading-7 prose-li:leading-7"
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
 
-          {relatedPosts.length > 0 && (
-            <section className="mt-10 border-t border-line pt-8">
-              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-accent">Continue reading</p>
-                  <h2 className="mt-2 text-xl font-semibold text-white">Related engineering notes</h2>
-                </div>
-                <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-white">
-                  Browse all posts <ExternalLink size={14} />
-                </Link>
-              </div>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
-                {relatedPosts.map((relatedPost) => (
-                  <article key={relatedPost.slug} className="rounded-xl border border-line bg-bg/40 p-4">
-                    <p className="text-xs text-muted">
-                      {new Date(relatedPost.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
-                    </p>
-                    <h3 className="mt-2 text-sm font-semibold text-white">
-                      <Link href={`/blog/${relatedPost.slug}`} className="hover:text-accent">
-                        {relatedPost.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{relatedPost.excerpt}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
+          <footer className="mt-12 flex items-center gap-4 rounded-2xl border border-line bg-surface p-6">
+            <span aria-hidden="true" className="pad shrink-0" />
+            <p className="text-sm leading-6 text-soft">
+              Written by {personalInfo.name}, {personalInfo.title.toLowerCase()} in {personalInfo.location}.{" "}
+              <Link href="/#contact" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                Get in touch
+              </Link>
+            </p>
+          </footer>
         </article>
+
+        {relatedPosts.length > 0 && (
+          <section className="mx-auto mt-20 max-w-[1080px]">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="text-xl font-medium text-ink">Related notes</h2>
+              <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-soft transition-colors hover:text-ink">
+                All articles <ArrowRight size={16} strokeWidth={1.5} />
+              </Link>
+            </div>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {relatedPosts.map((relatedPost) => (
+                <Link
+                  key={relatedPost.slug}
+                  href={`/blog/${relatedPost.slug}`}
+                  className="group rounded-2xl border border-line bg-surface p-6 transition-colors duration-150 hover:border-[#2f3442]"
+                >
+                  <p className="font-mono text-xs tabular-nums text-muted">
+                    {new Date(relatedPost.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                  </p>
+                  <h3 className="mt-3 text-base font-medium leading-6 text-ink transition-colors group-hover:text-accent">
+                    {relatedPost.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{relatedPost.excerpt}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
       <script

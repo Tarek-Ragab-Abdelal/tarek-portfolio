@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { Reveal } from "@/components/site/reveal";
+import { SectionHeader } from "@/components/site/section-header";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -24,50 +25,50 @@ export default function BlogIndexPage() {
   return (
     <>
       <Navbar />
-      <main className="container py-16 md:py-20">
+      <main className="container py-16 md:py-24">
         <Reveal>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-accent">Technical Blog</p>
-              <h1 className="mt-2 text-3xl font-bold text-white md:text-4xl">Implementation notes & product lessons</h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                Posts are written in Markdown and statically generated with Next.js for fast loading and strong SEO indexing.
-              </p>
-            </div>
-            <Link href="/feed.xml" className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-white">
-              Subscribe via RSS <ArrowRight size={14} />
-            </Link>
-          </div>
+          <SectionHeader
+            as="h1"
+            label="Blog"
+            title="Engineering notes"
+            description="Architecture, reliability and IoT write-ups, mostly from problems I hit in client and product work."
+            aside={
+              <a href="/feed.xml" className="inline-flex items-center gap-1.5 text-sm text-soft transition-colors hover:text-ink">
+                Subscribe via RSS <ArrowRight size={16} strokeWidth={1.5} />
+              </a>
+            }
+          />
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <ol className="mt-12 grid gap-4 md:grid-cols-2">
           {posts.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.04}>
-              <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40">
-                {post.coverImage && (
-                  <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-lg">
-                    <Image src={post.coverImage} alt={post.title} fill sizes="(max-width: 768px) 100vw, 520px" className="object-cover" />
+            <li key={post.slug}>
+              <Reveal delay={Math.min(i, 5) * 0.04} className="h-full">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-150 hover:border-[#2f3442]"
+                >
+                  {post.coverImage && (
+                    <div className="relative aspect-[16/9] border-b border-line bg-deep">
+                      <Image src={post.coverImage} alt="" fill sizes="(max-width: 768px) 100vw, 540px" className="object-cover" />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="font-mono text-xs tabular-nums text-muted">
+                      {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })} ·{" "}
+                      {post.readingTimeMinutes} min read
+                    </p>
+                    <h2 className="mt-3 text-lg font-medium leading-7 text-ink transition-colors group-hover:text-accent">
+                      {post.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-6 text-muted">{post.excerpt}</p>
+                    <p className="mt-auto pt-5 font-mono text-xs text-[#5b6273]">{post.tags.join(" · ")}</p>
                   </div>
-                )}
-                <p className="text-xs text-muted">
-                  {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
-                </p>
-                <h2 className="mt-2 text-xl font-semibold text-white">
-                  <Link href={`/blog/${post.slug}`} className="hover:text-accent">
-                    {post.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
-                <div className="mt-auto flex items-center justify-between pt-4 text-xs text-muted">
-                  <span>{post.readingTimeMinutes} min read</span>
-                  <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-1 font-medium text-accent hover:text-white">
-                    Read post <ArrowRight size={12} />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
+                </Link>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </main>
       <Footer />
     </>

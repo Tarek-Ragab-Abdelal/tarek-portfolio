@@ -1,15 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#0b0d14", colorScheme: "dark" };
 import { SITE_URL, faqs, featuredProjects, personalInfo } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${personalInfo.name} | Full-Stack Engineer`,
+    default: `${personalInfo.name} | Senior Full-Stack Engineer`,
     template: `%s | ${personalInfo.name}`
   },
   description:
-    "Portfolio of Tarek Ragab, full-stack engineer focused on data-intensive products, cloud automation, and interactive web experiences.",
+    "Tarek Ragab, senior full-stack engineer in Cairo. Multi-tenant SaaS, data pipelines, n8n and AI automation, and IoT systems from firmware to dashboard.",
   alternates: {
     canonical: "/",
     types: {
@@ -19,25 +25,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: `${personalInfo.name} | Full-Stack Engineer`,
+    title: `${personalInfo.name} | Senior Full-Stack Engineer`,
     description:
-      "SEO-first interactive portfolio highlighting product engineering, cloud systems, and shipped projects.",
+      "Senior full-stack engineer building multi-tenant platforms, data pipelines and the IoT systems that feed them.",
     images: [{ url: "/images/profile.jpg", width: 1200, height: 630, alt: `${personalInfo.name} profile photo` }]
   },
   twitter: {
     card: "summary_large_image",
-    title: `${personalInfo.name} | Full-Stack Engineer`,
+    title: `${personalInfo.name} | Senior Full-Stack Engineer`,
     description:
-      "SEO-first interactive portfolio highlighting product engineering, cloud systems, and shipped projects.",
+      "Senior full-stack engineer building multi-tenant platforms, data pipelines and the IoT systems that feed them.",
     images: ["/images/profile.jpg"]
   },
   keywords: [
     "Tarek Ragab",
-    "Full-Stack Engineer",
-    "Next.js portfolio",
+    "Senior Full-Stack Engineer",
+    "NestJS developer",
+    "Next.js developer",
+    "n8n automation engineer",
+    "IoT firmware engineer",
     ".NET developer",
-    "Azure developer",
-    "React developer",
     "Cairo software engineer"
   ]
 };
@@ -62,13 +69,20 @@ const structuredData = {
       description: personalInfo.summary,
       inLanguage: "en"
     },
-    ...featuredProjects.map((p) => ({
-      "@type": "SoftwareSourceCode",
-      name: p.title,
-      codeRepository: p.repoUrl ?? undefined,
-      url: p.liveUrl ?? p.repoUrl ?? SITE_URL,
-      programmingLanguage: p.stack.join(", ")
-    })),
+    ...featuredProjects
+      .filter((p) => p.links.some((l) => l.kind === "code" || l.kind === "live"))
+      .map((p) => {
+        const code = p.links.find((l) => l.kind === "code")?.href;
+        const live = p.links.find((l) => l.kind === "live")?.href;
+        return {
+          "@type": "SoftwareSourceCode",
+          name: p.title,
+          description: p.tagline,
+          codeRepository: code,
+          url: live ?? code ?? SITE_URL,
+          programmingLanguage: p.stack.join(", ")
+        };
+      }),
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({
@@ -82,8 +96,8 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="bg-bg font-sans text-ink antialiased">
         {children}
         <script
           type="application/ld+json"

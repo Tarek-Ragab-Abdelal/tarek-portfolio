@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1971c2"/>
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40,0 H0 V40" fill="none" stroke="#d0ebff" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="#e7f5ff"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#grid)"/>
+
+  <text x="640" y="72" text-anchor="middle" font-size="36" font-weight="700" fill="#0b3a66">Per-device X.509 identity, no shared secrets</text>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#1971c2" stroke-width="1.5" marker-end="url(#arrow)">
+    <!-- CA issues device cert -->
+    <path d="M250,200 H350"/>
+    <!-- device presents cert to DPS -->
+    <path d="M620,220 H740"/>
+    <!-- CA cert registered in group enrollment -->
+    <path d="M150,175 V140 H855 V175"/>
+    <!-- DPS assigns hub -->
+    <path d="M855,265 V375"/>
+    <!-- device connects to assigned hub -->
+    <path d="M540,265 V420 H760"/>
+    <!-- hub routes telemetry -->
+    <path d="M950,420 H1010"/>
+    <!-- CA signs renewed cert -->
+    <path d="M150,265 V610 H370"/>
+    <!-- hub delivers renewal over OTA -->
+    <path d="M820,465 V630 H600"/>
+    <!-- rotation installs new cert on device -->
+    <path d="M430,565 V265"/>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke="#1971c2" stroke-width="1.5">
+    <rect x="50" y="175" width="200" height="90" rx="2" fill="#d0ebff"/>
+    <rect x="350" y="175" width="270" height="90" rx="2" fill="#a5d8ff"/>
+    <rect x="740" y="175" width="230" height="90" rx="2" fill="#d0ebff"/>
+    <rect x="760" y="375" width="190" height="90" rx="2" fill="#d0ebff"/>
+    <rect x="1010" y="375" width="230" height="90" rx="2" fill="#d0ebff"/>
+    <rect x="370" y="565" width="230" height="90" rx="2" fill="#fff3bf"/>
+  </g>
+  <rect x="880" y="565" width="360" height="90" rx="2" fill="#ffffff" stroke="#1971c2" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <g font-size="24" fill="#0b3a66" text-anchor="middle">
+    <text x="150" y="212">Signing CA</text>
+    <text x="150" y="244">(you own it)</text>
+    <text x="485" y="212">Device cert in</text>
+    <text x="485" y="244">secure element</text>
+    <text x="855" y="212">Provisioning</text>
+    <text x="855" y="244">service (DPS)</text>
+    <text x="855" y="412">Assigned</text>
+    <text x="855" y="444">IoT Hub</text>
+    <text x="1125" y="412">Telemetry and</text>
+    <text x="1125" y="444">event routing</text>
+    <text x="485" y="602">Rotation via</text>
+    <text x="485" y="634">OTA update</text>
+  </g>
+  <g font-size="22" fill="#0b3a66" text-anchor="middle">
+    <text x="1060" y="602">Revoke one device:</text>
+    <text x="1060" y="634">block enrollment + identity</text>
+  </g>
+
+  <!-- Edge labels -->
+  <g stroke="#1971c2" stroke-width="1.5" fill="#ffffff">
+    <rect x="326" y="122" width="352" height="36" rx="2"/>
+    <rect x="776" y="302" width="158" height="36" rx="2"/>
+    <rect x="590" y="402" width="120" height="36" rx="2"/>
+    <rect x="163" y="592" width="194" height="36" rx="2"/>
+  </g>
+  <g font-size="22" fill="#1864ab" text-anchor="middle">
+    <text x="502" y="148">trusted by group enrollment</text>
+    <text x="855" y="328">assigns hub</text>
+    <text x="650" y="428">connects</text>
+    <text x="260" y="618">signs new cert</text>
+  </g>
+</svg>

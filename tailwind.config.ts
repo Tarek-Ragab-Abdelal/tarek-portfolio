@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+// "Signal trace" palette: an ink-tinted neutral ramp with one phosphor-amber accent.
+// Surfaces stay neutral; the accent marks the primary action, the live trace and little else.
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,38 +12,30 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: "1.25rem",
-      screens: { "2xl": "1080px" }
+      padding: { DEFAULT: "1.25rem", md: "2rem" },
+      screens: { "2xl": "1120px" }
     },
-      extend: {
+    extend: {
       colors: {
-        bg: "#0a0a0a",
-        surface: "#141414",
-        line: "#232323",
-        muted: "#888",
-        accent: "#3b82f6"
-      },
-      fontFamily: {
-        sans: ["system-ui", "sans-serif"]
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" }
-        },
-        "gradient-shift": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" }
-        },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.8" }
+        deep: "#07080d",
+        bg: "#0b0d14",
+        surface: "#11141c",
+        raised: "#1a1e28",
+        line: "#1f232d",
+        ink: "#eef0f5",
+        soft: "#a3a9b8",
+        muted: "#7a8296",
+        accent: {
+          DEFAULT: "#f2a93b",
+          dim: "#b9802c"
         }
       },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        "gradient-shift": "gradient-shift 8s ease infinite",
-        "pulse-glow": "pulse-glow 4s ease-in-out infinite"
+      fontFamily: {
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"]
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)"
       }
     }
   },

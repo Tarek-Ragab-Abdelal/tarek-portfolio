@@ -1,162 +1,88 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Download, Github, Linkedin } from "lucide-react";
-import { AnimatedCounter } from "./animated-counter";
-import { SplitTextReveal } from "./split-text-reveal";
-import { SquaresBackground } from "./squares-background";
-import { personalInfo, upworkBadges } from "@/lib/portfolio-data";
-
-const stagger = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.15 } }
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
+import { ArrowUpRight, Download } from "lucide-react";
+import { ProbeField } from "./probe-field";
+import { SignalTrace } from "./signal-trace";
+import { personalInfo } from "@/lib/portfolio-data";
 
 export function HeroSection() {
   return (
     <section id="home" className="relative overflow-hidden">
-      {/* Animated grid background */}
-      <div className="absolute inset-0 z-0">
-        <SquaresBackground
-          direction="diagonal"
-          speed={0.3}
-          borderColor="rgba(59,130,246,0.06)"
-          squareSize={44}
-          hoverFillColor="rgba(59,130,246,0.1)"
-        />
-      </div>
+      <ProbeField />
 
-      {/* Gradient depth orb */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-accent/10 blur-[120px]" />
+      <div className="container relative pb-16 pt-12 md:pb-20 md:pt-24">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+          <div className="order-2 lg:order-1">
+            <p style={{ animationDelay: "0ms" }} className="rise font-mono text-xs text-muted">
+              {personalInfo.location} · {personalInfo.availability}
+            </p>
 
-      <div className="container relative z-10 py-16 md:py-32">
-        <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-          {/* Text column */}
-          <motion.div variants={stagger} initial="hidden" animate="show" className="order-2 space-y-5 text-center lg:order-1 lg:text-left">
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-2 lg:justify-start">
-              {upworkBadges.map((b) => (
-                <Link
-                  key={b.label}
-                  href={personalInfo.links.upwork}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${b.label} on Upwork`}
-                  className="rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium text-accent transition-all hover:bg-accent/20 hover:text-white"
-                >
-                  {b.label}
-                </Link>
-              ))}
-            </motion.div>
+            <h1 style={{ animationDelay: "50ms" }}
+              className="rise mt-4 text-5xl font-medium leading-[1.04] tracking-[-0.03em] text-ink md:text-7xl"
+            >
+              {personalInfo.name}
+            </h1>
 
-            <motion.div variants={fadeUp}>
-              <p className="text-base text-muted sm:text-lg md:text-xl">Hi, I&apos;m</p>
-              <h1 className="mt-1 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-                <SplitTextReveal text={personalInfo.name} className="text-gradient" delay={0.3} splitBy="char" />
-              </h1>
-            </motion.div>
+            <p style={{ animationDelay: "100ms" }} className="rise mt-5 max-w-xl text-lg leading-8 text-soft md:text-xl">
+              {personalInfo.headline}
+            </p>
 
-            <motion.p variants={fadeUp} className="text-base text-neutral-400 sm:text-lg md:text-xl">
-              {personalInfo.title}
-            </motion.p>
-
-            <motion.p variants={fadeUp} className="mx-auto max-w-xl text-sm leading-relaxed text-neutral-500 lg:mx-0">
+            <p style={{ animationDelay: "150ms" }} className="rise mt-4 max-w-xl text-[15px] leading-6 text-muted">
               {personalInfo.summary}
-            </motion.p>
+            </p>
 
-            <motion.div variants={fadeUp} className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:justify-center lg:justify-start">
+            <div style={{ animationDelay: "200ms" }} className="rise mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={personalInfo.links.upwork}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white transition-all hover:shadow-[0_4px_20px_rgba(59,130,246,0.4)] hover:brightness-110 sm:w-auto"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-medium text-bg shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-[filter,transform] duration-150 ease-out hover:brightness-110 active:scale-[0.98]"
               >
-                Let's Collaborate
+                Hire me on Upwork <ArrowUpRight size={16} strokeWidth={1.75} />
               </Link>
-              <Link
+              <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-medium text-neutral-300 transition-all hover:border-accent/50 hover:text-white hover:shadow-[0_4px_20px_rgba(59,130,246,0.1)] sm:w-auto"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-5 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:border-[#2f3442] hover:bg-[#20242f] active:scale-[0.98]"
               >
-                <Download size={16} /> Resume
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="flex items-center justify-center gap-2 pt-1 lg:justify-start">
-              {[
-                { href: personalInfo.links.github, icon: Github, label: "GitHub" },
-                { href: personalInfo.links.linkedin, icon: Linkedin, label: "LinkedIn" }
-              ].map(({ href, icon: Icon, label }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition-all hover:border-accent/50 hover:text-white hover:shadow-[0_2px_12px_rgba(59,130,246,0.15)]"
-                >
-                  <Icon size={17} />
-                </Link>
-              ))}
-              <Link
-                href={personalInfo.links.upwork}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Upwork"
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-3 text-xs font-bold text-muted transition-all hover:border-accent/50 hover:text-white"
-              >
-                Up
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          {/* Profile image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
-            className="order-1 flex justify-center lg:order-2 lg:justify-end"
-          >
-            <div className="relative">
-              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-accent/20 via-purple-500/10 to-cyan-500/15 blur-2xl" />
-              <div className="animate-float relative overflow-hidden rounded-2xl border border-line/50">
-                <Image
-                  src="/images/profile.jpg"
-                  alt={`${personalInfo.name} profile portrait`}
-                  width={340}
-                  height={340}
-                  priority
-                  className="h-auto w-[230px] object-cover sm:w-[280px] lg:w-[340px]"
-                />
-              </div>
+                <Download size={16} strokeWidth={1.75} /> Download CV
+              </a>
             </div>
-          </motion.div>
+
+            <p style={{ animationDelay: "250ms" }} className="rise mt-6 font-mono text-xs text-muted">
+              <Link href={personalInfo.links.upwork} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">
+                Top Rated on Upwork · 100% Job Success
+              </Link>
+              <span className="mx-2 text-line">/</span>
+              <Link href={personalInfo.links.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">
+                GitHub
+              </Link>
+              <span className="mx-2 text-line">/</span>
+              <Link href={personalInfo.links.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">
+                LinkedIn
+              </Link>
+            </p>
+          </div>
+
+          <div style={{ animationDelay: "100ms" }} className="rise order-1 lg:order-2 lg:justify-self-end">
+            <div className="relative w-[184px] overflow-hidden rounded-2xl border border-line bg-surface sm:w-[240px] lg:w-[320px]">
+              <Image
+                src="/images/profile.jpg"
+                alt={`${personalInfo.name}, standing by the sea`}
+                width={640}
+                height={640}
+                priority
+                sizes="(max-width: 640px) 184px, (max-width: 1024px) 240px, 320px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-12 grid grid-cols-1 gap-3 sm:mt-16 sm:grid-cols-3 sm:gap-4"
-        >
-          <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
-            <AnimatedCounter end={4} suffix="+" label="Years Experience" />
-          </div>
-          <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
-            <AnimatedCounter end={20} suffix="+" label="Apps Shipped" />
-          </div>
-          <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
-            <AnimatedCounter end={100} suffix="%" label="Job Success" />
-          </div>
-        </motion.div>
+        <div style={{ animationDelay: "300ms" }} className="rise mt-14 md:mt-20">
+          <SignalTrace />
+        </div>
       </div>
     </section>
   );
