@@ -31,6 +31,10 @@ export interface FeaturedProject {
   stack: string[];
   links: ProjectLink[];
   highlights: string[];
+  /** Phone screens of the app, 390 wide. The first one sits in front. */
+  screens?: { src: string; alt: string }[];
+  /** Short note shown over the screens, e.g. when they are a design not yet live */
+  screensNote?: string;
 }
 
 export interface SkillGroup {
@@ -157,6 +161,11 @@ export const featuredProjects: FeaturedProject[] = [
       { kind: "live", href: "https://gold.tarekragab.com" },
       { kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/gold_ingots_calc" }
     ],
+    screens: [
+      { src: "/images/projects/gold-prices.webp", alt: "Today's 24K, 21K and 18K prices per gram in EGP" },
+      { src: "/images/projects/gold-arabic.webp", alt: "The same prices in the Arabic, right-to-left layout" },
+      { src: "/images/projects/gold-result.webp", alt: "A gold-to-cash result with workmanship and the buy-back price" }
+    ],
     highlights: [
       "Live prices with multi-source fallback and a cached USD/EGP rate.",
       "Gold-to-cash and cash-to-gold modes with per-karat fees.",
@@ -170,13 +179,22 @@ export const featuredProjects: FeaturedProject[] = [
     kind: "product",
     tagline: "Personal finance tracker for where the month's money actually went",
     summary:
-      "A finance product built around recurring income and expense streams, multi-currency balances and projections. The web app stores data locally in IndexedDB; a native iOS rebuild in Expo is in TestFlight.",
-    stack: ["Next.js", "IndexedDB", "Recharts", "Expo", "Supabase"],
-    links: [{ kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/floosy-feen" }],
+      "A mobile-first web app for where your money is and what you will have on payday. It plans salaries, bills, installments and transfers across EGP, USD and gold, and keeps each account's data behind row-level security. A native iOS rebuild in Expo is in TestFlight.",
+    stack: ["Next.js", "Supabase", "Tailwind CSS", "Vercel", "Expo"],
+    links: [
+      { kind: "live", href: "https://floosy-feen.tarekragab.com" },
+      { kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/floosy-feen" }
+    ],
+    screens: [
+      { src: "/images/projects/floosy-home.webp", alt: "Home: money available now, after card settlement and net worth, with the next 30 days" },
+      { src: "/images/projects/floosy-calendar.webp", alt: "Calendar of planned money in and out for the month" },
+      { src: "/images/projects/floosy-add.webp", alt: "Adding a payment with amount, account, date and tag" }
+    ],
+    screensNote: "v2 design, in progress",
     highlights: [
-      "Recurring streams with multi-currency balance projections.",
-      "Local-first storage in the browser.",
-      "Native iOS rebuild with Supabase and Apple sign-in, in TestFlight."
+      "Three totals across EGP, USD and gold, with your own rates.",
+      "Repeating items catch up on missed days through a nightly job.",
+      "Email-code sign-in and row-level security on every table."
     ]
   },
   {
@@ -191,6 +209,11 @@ export const featuredProjects: FeaturedProject[] = [
     links: [
       { kind: "live", href: "https://tarek-ragab-abdelal.github.io/arabi-lingo-ai/" },
       { kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/arabi-lingo-ai" }
+    ],
+    screens: [
+      { src: "/images/projects/arabi-home.webp", alt: "Home screen in Arabic with the five course levels" },
+      { src: "/images/projects/arabi-lesson.webp", alt: "A greetings lesson with English phrases and pronunciation" },
+      { src: "/images/projects/arabi-speak.webp", alt: "Pronunciation practice: say the phrase and the app checks it" }
     ],
     highlights: [
       "50 lessons in 5 levels, from the alphabet to job interviews and idioms, each read aloud and ending in a quiz.",
