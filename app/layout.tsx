@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: `${personalInfo.name} | Senior Full-Stack Engineer`,
     description:
-      "Senior full-stack engineer building multi-tenant platforms, data pipelines and the IoT systems that feed them.",
+      "Senior full-stack engineer building multi-tenant SaaS platforms, data pipelines and AI agents.",
     images: [{ url: "/images/profile.jpg", width: 1200, height: 630, alt: `${personalInfo.name} profile photo` }]
   },
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | Senior Full-Stack Engineer`,
     description:
-      "Senior full-stack engineer building multi-tenant platforms, data pipelines and the IoT systems that feed them.",
+      "Senior full-stack engineer building multi-tenant SaaS platforms, data pipelines and AI agents.",
     images: ["/images/profile.jpg"]
   },
   keywords: [

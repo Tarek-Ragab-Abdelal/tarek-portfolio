@@ -67,13 +67,13 @@ export const personalInfo = {
   name: "Tarek Ragab",
   title: "Senior Full-Stack Software Engineer",
   headline:
-    "Full-stack engineer building multi-tenant platforms, data pipelines and the IoT systems that feed them",
+    "Full-stack engineer building multi-tenant SaaS platforms, data pipelines and AI agents",
   location: "Cairo, Egypt",
   availability: "Open to remote work",
   email: "tarek.madany113@gmail.com",
   phone: "+201090477381",
   summary:
-    "Four years and 40+ shipped applications and pipelines, from ESP32 firmware to SaaS on Google Cloud. I currently work on a multi-tenant fraud detection platform at Limaz and on AI automation at White Space Solutions.",
+    "Four years and 40+ shipped applications and pipelines. I currently work on a multi-tenant fraud detection platform at Limaz and on AI automation at White Space Solutions.",
   links: {
     github: "https://github.com/Tarek-Ragab-Abdelal",
     linkedin: "https://www.linkedin.com/in/tarek-ragab/",

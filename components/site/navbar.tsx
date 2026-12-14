@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { MouseEvent, useEffect, useRef, useState } from "react";
 import { navLinks, personalInfo } from "@/lib/portfolio-data";
 
@@ -122,7 +123,14 @@ export function Navbar() {
           onClick={handleBrandClick}
           className="group flex min-w-0 items-center gap-2.5 text-[15px] font-medium text-ink"
         >
-          <span aria-hidden="true" className="pad transition-colors duration-150 group-hover:bg-accent" />
+          <Image
+            src="/images/brand-mark.png"
+            alt=""
+            width={24}
+            height={24}
+            priority
+            className="h-6 w-6 shrink-0 rounded-md border border-line"
+          />
           <span className="whitespace-nowrap">{personalInfo.name}</span>
           <span aria-hidden="true" className="truncate font-mono text-xs font-normal text-muted">
             {path}
@@ -162,14 +170,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-soft transition-colors duration-150 hover:text-ink sm:inline-flex"
-          >
-            <Download size={16} strokeWidth={1.5} /> CV
-          </a>
           <a
             href={personalInfo.links.upwork}
             target="_blank"
@@ -237,20 +237,12 @@ export function Navbar() {
                 );
               })}
             </ol>
-            <div className="container grid grid-cols-2 gap-2 border-t border-line py-4 sm:hidden">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-line bg-raised text-sm font-medium text-ink"
-              >
-                <Download size={16} strokeWidth={1.5} /> CV
-              </a>
+            <div className="container border-t border-line py-4 sm:hidden">
               <a
                 href={personalInfo.links.upwork}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-accent text-sm font-medium text-bg"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-accent text-sm font-medium text-bg"
               >
                 Hire me <ArrowUpRight size={16} strokeWidth={1.75} />
               </a>
