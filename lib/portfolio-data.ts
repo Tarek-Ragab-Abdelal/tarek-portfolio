@@ -163,7 +163,7 @@ export const featuredProjects: FeaturedProject[] = [
     ],
     screens: [
       { src: "/images/projects/gold-v2-home.webp", alt: "Gold Calculator home: today's 21K price per gram in EGP above the list of tools" },
-      { src: "/images/projects/gold-v2-arabic.webp", alt: "The calculator in Arabic: the cost of 25 grams of 21K gold with workmanship" },
+      { src: "/images/projects/gold-v2-calc.webp", alt: "The calculator in Arabic: buy and sell value of 10 grams of 21K gold with workmanship" },
       { src: "/images/projects/gold-v2-shop.webp", alt: "Shop price check: how much a quoted price is above the gold value" }
     ],
     highlights: [
