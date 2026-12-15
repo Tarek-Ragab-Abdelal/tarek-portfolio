@@ -122,6 +122,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   const processed = await remark().use(remarkGfm).use(remarkHtml).process(content);
   let html = String(processed);
 
+  // The site serves /blog/<slug>/, so a link without the slash costs a redirect
+  html = html.replace(/href="(\/blog\/[a-z0-9-]+)(?=["#])/g, 'href="$1/');
+
   // Strip leading image if coverImage is already rendered by the template
   if (data.coverImage) {
     html = html.replace(/^\s*<p><img[^>]*><\/p>\s*/, "");

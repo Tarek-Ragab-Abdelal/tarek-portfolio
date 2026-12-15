@@ -153,23 +153,23 @@ export const featuredProjects: FeaturedProject[] = [
     title: "Gold Calculator",
     company: "Own product",
     kind: "product",
-    tagline: "Live EGP gold prices, converted between cash and grams for 18K, 21K and 24K",
+    tagline: "What gold is worth today, and whether the shop's price is fair",
     summary:
-      "A mobile-first calculator for the Egyptian gold market. It pulls live prices from several sources with fallbacks, converts in both directions with per-karat fees, and works in Arabic and English as an installable PWA.",
+      "A mobile-first gold calculator in Arabic and English. Egypt runs on live dealer prices; 23 other countries use the world price in their own currency. It installs as an app and needs no account.",
     stack: ["Next.js", "TypeScript", "PWA", "Arabic / RTL"],
     links: [
       { kind: "live", href: "https://gold.tarekragab.com" },
       { kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/gold_ingots_calc" }
     ],
     screens: [
-      { src: "/images/projects/gold-prices.webp", alt: "Today's 24K, 21K and 18K prices per gram in EGP" },
-      { src: "/images/projects/gold-arabic.webp", alt: "The same prices in the Arabic, right-to-left layout" },
-      { src: "/images/projects/gold-result.webp", alt: "A gold-to-cash result with workmanship and the buy-back price" }
+      { src: "/images/projects/gold-v2-home.webp", alt: "Gold Calculator home: today's 21K price per gram in EGP above the list of tools" },
+      { src: "/images/projects/gold-v2-arabic.webp", alt: "The calculator in Arabic: the cost of 25 grams of 21K gold with workmanship" },
+      { src: "/images/projects/gold-v2-shop.webp", alt: "Shop price check: how much a quoted price is above the gold value" }
     ],
     highlights: [
-      "Live prices with multi-source fallback and a cached USD/EGP rate.",
-      "Gold-to-cash and cash-to-gold modes with per-karat fees.",
-      "Full Arabic and English localization with RTL layout."
+      "Four tools: value a piece, buy on a budget, check a shop's price, work out zakat.",
+      "Live prices with a labelled fallback, rebuilt into the pages every 6 hours.",
+      "Arabic and English pages at their own addresses, with full RTL layout."
     ]
   },
   {
@@ -656,20 +656,3 @@ export const skillGroups: SkillGroup[] = [
     skills: ["ESP32", "ESP8266", "STM32", "BLE", "ESP-NOW", "MQTT", "GSM / GPRS", "OTA updates"]
   }
 ];
-
-export const faqs = [
-  {
-    question: "What kind of projects does Tarek build?",
-    answer:
-      "Multi-tenant SaaS platforms, data pipelines and reporting, workflow automation with n8n and AI, and IoT systems from firmware to dashboard."
-  },
-  {
-    question: "Is Tarek available for freelance or remote work?",
-    answer: "Yes. He takes remote freelance engagements through Upwork and direct product-engineering collaborations."
-  },
-  {
-    question: "Where can I see live products and source code?",
-    answer:
-      "The projects section links each product to its live app, source code, write-up or the original Upwork job, labelled by type."
-  }
-] as const;

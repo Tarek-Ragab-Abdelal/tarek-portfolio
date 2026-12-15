@@ -19,7 +19,7 @@ export function GET() {
 
   const items = posts
     .map((post) => {
-      const postUrl = `${SITE_URL}/blog/${post.slug}`;
+      const postUrl = `${SITE_URL}/blog/${post.slug}/`;
 
       return `
         <item>
@@ -36,7 +36,7 @@ export function GET() {
     <rss version="2.0">
       <channel>
         <title>${escapeXml(`${personalInfo.name} Blog`)}</title>
-        <link>${SITE_URL}/blog</link>
+        <link>${SITE_URL}/blog/</link>
         <description>${escapeXml("Engineering notes, architecture guides, and product implementation insights by Tarek Ragab.")}</description>
         <language>en</language>
         <lastBuildDate>${new Date(lastBuildDate).toUTCString()}</lastBuildDate>

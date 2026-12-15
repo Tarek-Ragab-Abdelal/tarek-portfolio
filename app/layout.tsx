@@ -6,7 +6,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "sw
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#0b0d14", colorScheme: "dark" };
-import { SITE_URL, faqs, featuredProjects, personalInfo } from "@/lib/portfolio-data";
+import { SITE_URL, featuredProjects, personalInfo } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: `${personalInfo.name} | Senior Full-Stack Engineer`,
     description:
       "Senior full-stack engineer building multi-tenant SaaS platforms, data pipelines and AI agents.",
-    images: [{ url: "/images/profile.jpg", width: 1200, height: 630, alt: `${personalInfo.name} profile photo` }]
+    images: [{ url: "/images/profile.jpg", width: 1200, height: 1200, alt: `${personalInfo.name} profile photo` }]
   },
   twitter: {
     card: "summary_large_image",
@@ -82,15 +82,7 @@ const structuredData = {
           url: live ?? code ?? SITE_URL,
           programmingLanguage: p.stack.join(", ")
         };
-      }),
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer }
-      }))
-    }
+      })
   ]
 };
 
