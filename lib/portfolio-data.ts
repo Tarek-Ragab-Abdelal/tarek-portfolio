@@ -173,6 +173,30 @@ export const featuredProjects: FeaturedProject[] = [
     ]
   },
   {
+    id: "holidaisy",
+    title: "Holidaisy",
+    company: "Own product",
+    kind: "product",
+    tagline: "Turns a few leave days into long breaks",
+    summary:
+      "A leave planner for 211 countries and territories. Enter the days you have left and it places them around weekends and public holidays, then shows each break on a calendar. Free, with no account.",
+    stack: ["Next.js", "React 19", "TypeScript", "Arabic / RTL", "GitHub Actions"],
+    links: [
+      { kind: "live", href: "https://holidaisy.tarekragab.com" },
+      { kind: "code", href: "https://github.com/Tarek-Ragab-Abdelal/holidaisy" }
+    ],
+    screens: [
+      { src: "/images/projects/holidaisy-home.webp", alt: "Holidaisy for Egypt: book 19 leave days, get 64 off, with each break drawn as a daisy" },
+      { src: "/images/projects/holidaisy-arabic.webp", alt: "The same plan in Arabic, right to left" },
+      { src: "/images/projects/holidaisy-plan.webp", alt: "A 10-day Easter break in Germany for 4 leave days, shown on the calendar" }
+    ],
+    highlights: [
+      "Finds the breaks that give the most days off for your leave balance.",
+      "Plan with a partner in another country and see the days you share.",
+      "Every country has its own pre-rendered page; plans export to a calendar, a link or a picture."
+    ]
+  },
+  {
     id: "floosy-feen",
     title: "Floosy Feen",
     company: "Own product",
